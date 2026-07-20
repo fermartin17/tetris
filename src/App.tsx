@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Board } from './components/Board';
 import { StartModal } from './components/StartModal';
-import { generatePuzzle } from './logic/sudoku';
+import { WinModal } from './components/WinModal';
+import { generatePuzzle, isSolved } from './logic/sudoku';
 import type { GameBoard } from './types/sudoku';
 import './App.css';
 
@@ -9,8 +10,10 @@ function App() {
   const [board, setBoard] = useState<GameBoard | null>(null);
   const [selected, setSelected] = useState<[number, number] | null>(null);
 
+  const solved = board !== null && isSolved(board);
+
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (!board || !selected) return;
+    if (!board || !selected || solved) return;
     const [row, col] = selected;
 
     if (e.key >= '1' && e.key <= '9') {
@@ -43,7 +46,7 @@ function App() {
       e.preventDefault();
       setSelected([row, Math.min(8, col + 1)]);
     }
-  }, [selected, board]);
+  }, [selected, board, solved]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -75,6 +78,8 @@ function App() {
             Nuevo juego
           </button>
           <p className="app__hint">Clic para seleccionar · Teclado para ingresar números · Flechas para navegar</p>
+
+          {solved && <WinModal onRestart={() => setBoard(null)} />}
         </>
       )}
     </main>

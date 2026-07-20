@@ -74,6 +74,15 @@ export function getConflicts(board: GameBoard): Set<string> {
   return conflicts;
 }
 
+export function isSolved(board: GameBoard): boolean {
+  for (const row of board) {
+    for (const cell of row) {
+      if (cell.value === null) return false;
+    }
+  }
+  return getConflicts(board).size === 0;
+}
+
 export function generatePuzzle(clues: number): GameBoard {
   const solution: (number | null)[][] = Array.from({ length: 9 }, () => Array(9).fill(null));
   fill(solution);
