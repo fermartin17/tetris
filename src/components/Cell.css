@@ -1,0 +1,61 @@
+.cell {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  border-right: 1px solid var(--cell-border);
+  border-bottom: 1px solid var(--cell-border);
+  background: var(--cell-bg);
+  transition: background 0.08s;
+}
+
+/* Last column — outer board border handles right edge */
+.cell:nth-child(9n) {
+  border-right: none;
+}
+
+/* Last row — outer board border handles bottom edge */
+.cell:nth-child(n + 73) {
+  border-bottom: none;
+}
+
+.cell--box-right {
+  border-right: 3px solid var(--grid-color);
+}
+
+.cell--box-bottom {
+  border-bottom: 3px solid var(--grid-color);
+}
+
+.cell--initial {
+  font-weight: 700;
+  color: var(--num-initial);
+}
+
+.cell--editable {
+  color: var(--num-user);
+}
+
+.cell--highlighted {
+  background: var(--cell-bg-highlighted);
+}
+
+.cell--same-value {
+  background: var(--cell-bg-same-value);
+}
+
+.cell--selected {
+  background: var(--cell-bg-selected) !important;
+}
+
+.cell--invalid {
+  color: var(--num-invalid);
+  background: var(--cell-bg-invalid);
+}
+
+.cell--editable:hover:not(.cell--selected) {
+  background: var(--cell-bg-hover);
+}

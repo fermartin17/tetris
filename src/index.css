@@ -1,31 +1,53 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
+  --cell-bg: #ffffff;
+  --cell-bg-hover: #f4f7ff;
+  --cell-bg-highlighted: #dbeafe;
+  --cell-bg-same-value: #bfdbfe;
+  --cell-bg-selected: #93c5fd;
+  --cell-border: #cbd5e1;
+  --grid-color: #1e293b;
+  --num-initial: #1e293b;
+  --num-user: #1d4ed8;
+  --page-bg: #f1f5f9;
+  --title-color: #1e293b;
+  --btn-border: #1e293b;
+  --btn-color: #1e293b;
+  --hint-color: #94a3b8;
+  --num-invalid: #dc2626;
+  --cell-bg-invalid: #fee2e2;
 
-  font: 18px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
+    --cell-bg: #1e293b;
+    --cell-bg-hover: #263548;
+    --cell-bg-highlighted: #1e3a5f;
+    --cell-bg-same-value: #1e3a8a;
+    --cell-bg-selected: #1d4ed8;
+    --cell-border: #334155;
+    --grid-color: #94a3b8;
+    --num-initial: #f1f5f9;
+    --num-user: #60a5fa;
+    --page-bg: #0f172a;
+    --title-color: #f1f5f9;
+    --btn-border: #94a3b8;
+    --btn-color: #f1f5f9;
+    --hint-color: #475569;
+    --num-invalid: #f87171;
+    --cell-bg-invalid: #450a0a;
   }
 }
 
 body {
   margin: 0;
-  min-height: 100svh;
+  background: var(--page-bg);
 }
 
-h1,
-h2 {
-  color: var(--text-h);
-  font-weight: 600;
+h1, h2 {
+  color: var(--title-color);
 }
