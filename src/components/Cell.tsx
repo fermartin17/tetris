@@ -9,19 +9,21 @@ interface Props extends CellState {
   isSameValue: boolean;
   isBoxRight: boolean;
   isBoxBottom: boolean;
+  isInvalid: boolean;
   onClick: (row: number, col: number) => void;
 }
 
 export function Cell({
   value, isInitial, isSelected, isSameGroup, isSameValue,
-  isBoxRight, isBoxBottom, row, col, onClick,
+  isBoxRight, isBoxBottom, isInvalid, row, col, onClick,
 }: Props) {
   const className = [
     'cell',
     isInitial ? 'cell--initial' : 'cell--editable',
+    isInvalid && 'cell--invalid',
     isSelected && 'cell--selected',
-    !isSelected && isSameGroup && 'cell--highlighted',
-    !isSelected && isSameValue && value !== null && 'cell--same-value',
+    !isSelected && !isInvalid && isSameGroup && 'cell--highlighted',
+    !isSelected && !isInvalid && isSameValue && value !== null && 'cell--same-value',
     isBoxRight && 'cell--box-right',
     isBoxBottom && 'cell--box-bottom',
   ].filter(Boolean).join(' ');

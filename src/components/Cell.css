@@ -51,6 +51,11 @@
   background: var(--cell-bg-selected) !important;
 }
 
+.cell--invalid {
+  color: var(--num-invalid);
+  background: var(--cell-bg-invalid);
+}
+
 .cell--editable:hover:not(.cell--selected) {
   background: var(--cell-bg-hover);
 }

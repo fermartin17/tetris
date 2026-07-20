@@ -42,6 +42,38 @@ function fill(board: (number | null)[][]): boolean {
   return true;
 }
 
+export function getConflicts(board: GameBoard): Set<string> {
+  const conflicts = new Set<string>();
+
+  const check = (cells: [number, number][]) => {
+    const seen = new Map<number, [number, number]>();
+    for (const [r, c] of cells) {
+      const v = board[r][c].value;
+      if (v === null) continue;
+      const prev = seen.get(v);
+      if (prev) {
+        conflicts.add(`${prev[0]}-${prev[1]}`);
+        conflicts.add(`${r}-${c}`);
+      } else {
+        seen.set(v, [r, c]);
+      }
+    }
+  };
+
+  for (let i = 0; i < 9; i++) {
+    check(Array.from({ length: 9 }, (_, c) => [i, c] as [number, number]));
+    check(Array.from({ length: 9 }, (_, r) => [r, i] as [number, number]));
+    const br = Math.floor(i / 3) * 3;
+    const bc = (i % 3) * 3;
+    const box: [number, number][] = [];
+    for (let r = br; r < br + 3; r++)
+      for (let c = bc; c < bc + 3; c++) box.push([r, c]);
+    check(box);
+  }
+
+  return conflicts;
+}
+
 export function generatePuzzle(clues: number): GameBoard {
   const solution: (number | null)[][] = Array.from({ length: 9 }, () => Array(9).fill(null));
   fill(solution);

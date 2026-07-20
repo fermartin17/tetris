@@ -1,4 +1,5 @@
 import type { GameBoard } from '../types/sudoku';
+import { getConflicts } from '../logic/sudoku';
 import { Cell } from './Cell';
 import './Board.css';
 
@@ -11,6 +12,7 @@ interface Props {
 export function Board({ board, selected, onSelect }: Props) {
   const [selRow, selCol] = selected ?? [-1, -1];
   const selValue = selected ? board[selRow][selCol].value : null;
+  const conflicts = getConflicts(board);
 
   return (
     <div className="board">
@@ -24,6 +26,7 @@ export function Board({ board, selected, onSelect }: Props) {
                 Math.floor(c / 3) === Math.floor(selCol / 3)));
 
           const isSameValue = selValue !== null && cell.value === selValue;
+          const isInvalid = conflicts.has(`${r}-${c}`);
 
           return (
             <Cell
@@ -34,6 +37,7 @@ export function Board({ board, selected, onSelect }: Props) {
               isSelected={r === selRow && c === selCol}
               isSameGroup={isSameGroup}
               isSameValue={isSameValue}
+              isInvalid={isInvalid}
               isBoxRight={(c + 1) % 3 === 0 && c < 8}
               isBoxBottom={(r + 1) % 3 === 0 && r < 8}
               onClick={onSelect}
