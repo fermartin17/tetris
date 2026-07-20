@@ -1,13 +1,84 @@
-import './App.css'
+import { useState, useEffect, useCallback } from 'react';
+import { Board } from './components/Board';
+import { StartModal } from './components/StartModal';
+import { generatePuzzle } from './logic/sudoku';
+import type { GameBoard } from './types/sudoku';
+import './App.css';
 
 function App() {
+  const [board, setBoard] = useState<GameBoard | null>(null);
+  const [selected, setSelected] = useState<[number, number] | null>(null);
+
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (!board || !selected) return;
+    const [row, col] = selected;
+
+    if (e.key >= '1' && e.key <= '9') {
+      if (board[row][col].isInitial) return;
+      const num = parseInt(e.key);
+      setBoard(prev => {
+        if (!prev) return prev;
+        const next = prev.map(r => r.map(c => ({ ...c })));
+        next[row][col].value = num;
+        return next;
+      });
+    } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+      if (board[row][col].isInitial) return;
+      setBoard(prev => {
+        if (!prev) return prev;
+        const next = prev.map(r => r.map(c => ({ ...c })));
+        next[row][col].value = null;
+        return next;
+      });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelected([Math.max(0, row - 1), col]);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelected([Math.min(8, row + 1), col]);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setSelected([row, Math.max(0, col - 1)]);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setSelected([row, Math.min(8, col + 1)]);
+    }
+  }, [selected, board]);
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
+
+  const startGame = (clues: number) => {
+    setBoard(generatePuzzle(clues));
+    setSelected(null);
+  };
+
   return (
     <main className="app">
-      <h1>Sudoku</h1>
-      <p className="app__subtitle">Proyecto configurado con React + TypeScript + Vite.</p>
-      <p className="app__hint">Listo para empezar a construir el tablero.</p>
+      <h1 className="app__title">Sudoku</h1>
+
+      {board === null ? (
+        <StartModal onStart={startGame} />
+      ) : (
+        <>
+          <Board
+            board={board}
+            selected={selected}
+            onSelect={(r, c) => setSelected([r, c])}
+          />
+          <button
+            className="app__btn"
+            onClick={() => setBoard(null)}
+          >
+            Nuevo juego
+          </button>
+          <p className="app__hint">Clic para seleccionar · Teclado para ingresar números · Flechas para navegar</p>
+        </>
+      )}
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
