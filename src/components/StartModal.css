@@ -1,31 +1,3 @@
-.modal__overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 10;
-}
-
-.modal {
-  background: var(--cell-bg);
-  border: 2px solid var(--grid-color);
-  border-radius: 12px;
-  padding: 2rem 2.5rem;
-  width: min(90vw, 340px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.2rem;
-  text-align: center;
-}
-
-.modal__title {
-  margin: 0;
-  font-size: 1.6rem;
-}
-
 .modal__label {
   display: flex;
   flex-direction: column;
@@ -45,20 +17,4 @@
   border-radius: 6px;
   background: var(--page-bg);
   color: var(--num-user);
-}
-
-.modal__start {
-  padding: 0.55rem 2rem;
-  font-family: inherit;
-  font-size: 0.95rem;
-  background: var(--btn-border);
-  color: var(--cell-bg);
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.modal__start:hover {
-  opacity: 0.85;
 }

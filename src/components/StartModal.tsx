@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './modal.css';
 import './StartModal.css';
 
 interface Props {
