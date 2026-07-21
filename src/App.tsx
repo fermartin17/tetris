@@ -9,6 +9,13 @@ import './App.css';
 function App() {
   const [board, setBoard] = useState<GameBoard | null>(null);
   const [selected, setSelected] = useState<[number, number] | null>(null);
+  const [dark, setDark] = useState(() =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }, [dark]);
 
   const solved = board !== null && isSolved(board);
 
@@ -60,7 +67,16 @@ function App() {
 
   return (
     <main className="app">
-      <h1 className="app__title">Sudoku</h1>
+      <div className="app__header">
+        <h1 className="app__title">Sudoku</h1>
+        <button
+          className="app__toggle"
+          onClick={() => setDark(d => !d)}
+          aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+        >
+          {dark ? 'Light' : 'Dark'}
+        </button>
+      </div>
 
       {board === null ? (
         <StartModal onStart={startGame} />
